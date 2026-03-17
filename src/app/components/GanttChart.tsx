@@ -236,9 +236,14 @@ export function GanttChart() {
       const exportWidth = Math.ceil(exportNode.scrollWidth || exportNode.clientWidth);
       const exportHeight = Math.ceil(exportNode.scrollHeight || exportNode.clientHeight);
 
+      const exportScale = Math.min(
+        4,
+        Math.max(2, (window.devicePixelRatio || 1) * 2),
+      );
+
       const canvas = await html2canvas(exportNode, {
         backgroundColor: "#ffffff",
-        scale: 2,
+        scale: exportScale,
         useCORS: true,
         logging: false,
         width: exportWidth,
@@ -483,8 +488,8 @@ export function GanttChart() {
                   const pal = getPalette(task);
                   const barLeft = task.startWeek * WEEK_WIDTH;
                   const barWidth = Math.max(task.durationWeeks * WEEK_WIDTH - 4, 8);
-                  const barTop = (ROW_HEIGHT - ROW_HEIGHT * 0.55) / 2;
-                  const barH = ROW_HEIGHT * 0.55;
+                  const barTop = (ROW_HEIGHT - BAR_HEIGHT) / 2;
+                  const barH = BAR_HEIGHT;
 
                   return (
                     <div
